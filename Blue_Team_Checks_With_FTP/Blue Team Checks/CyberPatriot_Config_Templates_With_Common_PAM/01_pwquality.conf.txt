@@ -1,5 +1,5 @@
-# Target: /etc/security/pwquality.conf.d/99-cyberpatriot.conf
-# Requires libpam-pwquality and an enabled pam_pwquality PAM profile.
+# /etc/security/pwquality.conf
+# install PAM ahead of time (check page 2)
 minlen = 14
 difok = 2
 maxrepeat = 3
