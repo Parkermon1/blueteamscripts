@@ -1,6 +1,4 @@
-# Target: /etc/sudoers.d/90-cyberpatriot
-# Install/edit ONLY with visudo -f /etc/sudoers.d/90-cyberpatriot
-# Does not replace /etc/sudoers; audit other files for NOPASSWD/!authenticate.
+# Target: /etc/sudoers
 Defaults use_pty
 Defaults logfile="/var/log/sudo.log"
 Defaults timestamp_timeout=15
