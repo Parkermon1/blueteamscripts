@@ -1,5 +1,4 @@
-# Target: /etc/default/ufw
-# MERGE ONLY. Do not replace this file or its other distribution defaults.
+# /etc/default/ufw
 IPV6=yes
 DEFAULT_INPUT_POLICY="DROP"
 DEFAULT_OUTPUT_POLICY="ACCEPT"
