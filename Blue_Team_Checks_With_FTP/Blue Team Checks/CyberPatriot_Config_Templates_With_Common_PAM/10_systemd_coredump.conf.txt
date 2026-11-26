@@ -1,0 +1,4 @@
+# Target: /etc/systemd/coredump.conf.d/10-disable.conf
+[Coredump]
+Storage=none
+ProcessSizeMax=0

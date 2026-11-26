@@ -1,0 +1,13 @@
+# Ubuntu 20.04.6 LTS - Focal Fossa
+
+# Main repositories
+deb http://archive.ubuntu.com/ubuntu/ focal main restricted universe multiverse
+
+# Recommended updates
+deb http://archive.ubuntu.com/ubuntu/ focal-updates main restricted universe multiverse
+
+# Backports
+deb http://archive.ubuntu.com/ubuntu/ focal-backports main restricted universe multiverse
+
+# Security updates
+deb http://security.ubuntu.com/ubuntu/ focal-security main restricted universe multiverse

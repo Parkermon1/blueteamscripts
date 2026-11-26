@@ -1,0 +1,4 @@
+// Target: /etc/apt/apt.conf.d/20auto-upgrades
+// Verify update policy, mirrors, and unattended-upgrades package first.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";

@@ -1,0 +1,11 @@
+# Target: /etc/security/faillock.conf
+# Does not activate faillock by itself: verify pam_faillock.so integration.
+deny = 5
+unlock_time = 900
+fail_interval = 900
+audit
+silent
+no_log_info
+local_users_only
+even_deny_root
+root_unlock_time = 900

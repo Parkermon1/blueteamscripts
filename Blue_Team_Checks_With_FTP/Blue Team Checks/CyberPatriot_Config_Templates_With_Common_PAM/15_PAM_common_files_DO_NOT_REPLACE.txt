@@ -1,0 +1,13 @@
+# /etc/pam.d/common-auth, common-account, common-password, common-session
+# No universal safe full-file template exists for Ubuntu 22 and Mint 22.
+# These are generated from selected profiles by pam-auth-update.
+# Back up /etc/pam.d and /usr/share/pam-configs before modifying.
+# Use sudo pam-auth-update to enable installed pwquality/faillock profiles.
+# Confirm pam_unix.so, pam_pwquality.so, pam_pwhistory.so and pam_faillock.so
+# only when installed/configured, and preserve ordering and control flags.
+# Do not paste this note into any PAM file.
+
+ADDED REFERENCES:
+16_common-auth_REFERENCE_ONLY.txt shows an illustrative simple stack.
+17_common-password_REFERENCE_ONLY.txt shows an illustrative pwquality stack.
+Both are educational references, not replacement files.

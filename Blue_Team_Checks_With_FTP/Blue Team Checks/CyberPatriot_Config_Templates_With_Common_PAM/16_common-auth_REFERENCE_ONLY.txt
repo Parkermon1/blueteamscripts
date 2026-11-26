@@ -1,0 +1,27 @@
+TARGET: /etc/pam.d/common-auth
+REFERENCE ONLY — DO NOT OVERWRITE THE LIVE FILE.
+Ubuntu/Mint PAM control flags depend on enabled pam-auth-update profiles.
+
+Typical simple pam_unix authentication stack (illustrative, NOT a drop-in):
+
+# primary authentication modules
+auth    [success=1 default=ignore]    pam_unix.so
+# fallback if no module succeeds
+auth    requisite                       pam_deny.so
+# ensure a successful stack return
+auth    required                        pam_permit.so
+
+NOTES:
+- On some installations pam_unix.so may include nullok. For a policy
+  prohibiting blank passwords, remove only that option after reviewing
+  the active authentication stack and verifying a second login.
+- If faillock, SSSD, LDAP, fingerprint, or other modules are configured,
+  the above stack is INCOMPLETE and the success=N control values change.
+- /etc/security/faillock.conf does not enable account lockout on its own.
+  Use supported pam-auth-update profiles where available, and verify the
+  installed module and resulting stack before relying on it.
+- Keep a working root console open. Back up first:
+  sudo cp -a /etc/pam.d/common-auth /etc/pam.d/common-auth.bak
+- Inspect: cat /etc/pam.d/common-auth
+- Check generated profiles: sudo pam-auth-update
+- Test authentication in a SECOND session before closing the first.

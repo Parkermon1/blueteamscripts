@@ -1,0 +1,2 @@
+# Target: /etc/security/limits.d/10-coredump.conf
+* hard core 0
