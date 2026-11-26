@@ -1,6 +1,4 @@
-# Target: /etc/ssh/sshd_config.d/01-cyberpatriot.conf
-# SSH uses first matching setting: inspect Include order and verify with sshd -T.
-# Only use if SSH is installed/required. Test a second SSH session first.
+# locate sshd_config
 PermitRootLogin no
 PermitEmptyPasswords no
 X11Forwarding no
@@ -13,3 +11,4 @@ HostbasedAuthentication no
 IgnoreRhosts yes
 PermitUserEnvironment no
 UsePAM yes
+#check the boolean PasswordAuthentication
