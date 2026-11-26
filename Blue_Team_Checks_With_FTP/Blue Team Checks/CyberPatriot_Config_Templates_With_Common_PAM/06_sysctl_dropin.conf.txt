@@ -1,7 +1,5 @@
-# Target: /etc/sysctl.d/99-cyberpatriot.conf
+# Target: /etc/sysctl
 # HEY AFTER MAKING THESE CHANGES MAKE SURE YOU RUN "SUDO SYSCTL --SYSTEM" OR ELSE NO SCORE
-# For a non-routing desktop; confirm VPN/router/network requirements first.
-# TCP hardening / warm-up scoring candidate
 # RFC 1337 behavior is image-policy-specific; not universally safer.
 net.ipv4.conf.default.rp_filter=1
 net.ipv4.conf.all.rp_filter=1
