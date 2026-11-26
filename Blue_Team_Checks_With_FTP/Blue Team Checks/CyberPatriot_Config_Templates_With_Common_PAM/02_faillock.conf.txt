@@ -1,5 +1,4 @@
-# Target: /etc/security/faillock.conf
-# Does not activate faillock by itself: verify pam_faillock.so integration.
+# /etc/security/faillock.conf
 deny = 5
 unlock_time = 900
 fail_interval = 900
