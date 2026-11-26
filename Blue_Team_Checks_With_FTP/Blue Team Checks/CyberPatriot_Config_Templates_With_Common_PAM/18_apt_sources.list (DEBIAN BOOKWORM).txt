@@ -1,4 +1,4 @@
-#Found at /etc/apt/sources.list
+# /etc/apt/sources.list
 # Debian 12 (Bookworm) — Official repositories ONLY FOR DEBIAN 12
 
 # Main Debian repository
