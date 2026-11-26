@@ -1,5 +1,4 @@
-# Target: /etc/vsftpd.conf
-# MERGE ONLY if vsftpd is required; verify TLS certificate configuration.
+# /etc/vsftpd.conf
 # Do not replace the entire original file.
 anonymous_enable=NO
 local_enable=YES
