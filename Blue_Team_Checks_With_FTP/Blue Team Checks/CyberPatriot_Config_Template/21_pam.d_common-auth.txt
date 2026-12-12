@@ -1,0 +1,20 @@
+# Found at /etc/pam.d/common-auth
+#
+# Secure baseline for local Unix authentication.
+# Assumes standard pam_unix authentication.
+# Do not replace an existing custom PAM stack blindly.
+#
+
+# Authenticate users with their Unix passwords.
+# nullok is intentionally omitted.
+auth    [success=1 default=ignore]    pam_unix.so
+
+# Deny authentication if no previous module succeeded.
+auth    requisite                     pam_deny.so
+
+# Preserve the standard Debian PAM success path.
+auth    required                      pam_permit.so
+
+# Optional Linux capabilities support.
+# Include only if installed and already part of your PAM profile.
+# auth  optional                      pam_cap.so

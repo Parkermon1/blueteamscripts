@@ -1,0 +1,32 @@
+#Target: /usr/share/pam-configs/faillock
+#THIS IS DIFFERENT FROM FAILLOCK.CONF DO NOT MISTAKE THEM PLEASE
+#AFTER YOU FINISH WRITING THIS, DO "pam-auth-update"
+Name: Enforce failed login attempt counter
+Default: no
+Priority: 0
+Auth-Type: Primary
+Auth:
+    [default=die] =   pam_faillock.so authfail
+    sufficient  pam_faillock.so authsucc
+
+#THIS IS ANOTHER FILE IN THE SAME FOLDER BUT UNDER THE NAME faillock_notify
+# touch /usr/share/pam-configs/faillock_notify
+
+Name: Notify on account lockout
+Default: no
+Priority: 1024
+Auth-Type: Primary
+Auth:
+	requisite	pam_faillock.so preauth
+
+
+
+#ANOTHER FILE IN THE SAME FOLDER BUT UNDER THE NAME pam_faillock_reset
+# touch /usr/share/pam-configs/faillock_reset
+
+Name: Reset lockout on success
+Default: no
+Priority: 0
+Auth-Type: Additional
+Auth:
+	required 	pam_faillock.so authsucc

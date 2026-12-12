@@ -1,0 +1,107 @@
+RINUX
+
+1. ORDER OF OPERATIONS
+----------------------
+1. README (scored services, authorized users/admins, required software)
+2. Forensics questions (answer BEFORE deleting or changing anything)
+3. Users / groups / passwords
+4. Start updates early (they take a while)
+5. Services / ports, prohibited software, media files
+6. Config hardening (PAM, SSH, sudo, UFW, sysctl)
+7. Persistence hunt, permissions, final checks (If stuck for more than 30-40 mins without progress or good ideas, maybe continue onto next machince)
+
+2. BASIC RECON / NETWORK
+------------------------
+whoami                                      show current user
+sudo ss -tulnp                              listening TCP/UDP sockets + processes
+sudo ss -tulpen                             sockets with extra details
+sudo lsof -i -P -n | grep LISTEN            alternate listening-port view
+sudo iptables -L -n -v                      IPv4 firewall chains
+sudo ip6tables -L -n -v                     IPv6 firewall chains
+sudo iptables -S ; sudo ip6tables -S        rules outside UFW
+sudo ufw status verbose                     UFW and defaults
+ip a ; ip route                             interfaces and routes
+env | grep -i proxy                         proxy tampering
+
+3. FORENSICS TOOLKIT
+--------------------
+ls -la ~/Desktop /home/*/Desktop            README and forensics question files
+file <file>                                 true file type
+strings -n 8 <file> | less                  readable strings
+exiftool <file>                             metadata (sudo apt install libimage-exiftool-perl)
+base64 -d <file>                            decode base64
+xxd -l <number_of_bytes> <file>             first N bytes in hex
+unzip -l <file.zip> ; tar -tf <file.tar>    list archive without extracting
+md5sum <file> ; sha256sum <file>            hashes (sha256 stronger)
+sudo grep -rIl '<keyword>' /home /opt /srv 2>/dev/null     search file contents
+sudo grep -E 'useradd|usermod|passwd|sudo' /var/log/auth.log | tail -50    who changed what
+last -a ; lastlog ; sudo lastb ; who ; w    login history and current sessions
+grep ' install ' /var/log/dpkg.log*         recently installed packages (zgrep for .gz)
+cat /var/log/apt/history.log                apt history
+journalctl -u ssh --no-pager | tail -50     SSH activity
+locate '<string>'                           indexed filename search (index may be stale)
+find <directory> -type f -name '*.<extension>'    search by extension
+
+4. USER DISCOVERY / GROUPS
+--------------------------
+awk -F: '$3 >= 1000 {print $1,$3,$6,$7}' /etc/passwd     UID >= 1000 accounts (includes some service accounts)
+awk -F: '$3 >= 1000 && $1 != "nobody" {print $1 " -> " $7}' /etc/passwd    shells of likely human accounts
+getent passwd                               all passwd entries
+getent passwd <username>                    one user
+id <username>                               UID, primary and supplementary groups
+getent group                                list groups (singular "group")
+getent group sudo                           sudo membership
+getent group sudo | awk -F: '{print $4}'    supplementary sudo members
+sudo passwd -S <username>                   password status
+sudo chage -l <username>                    password aging
+ps -u <username> ; ps aux ; ps auxf         processes
+awk -F: '$3 == 0 {print $1,$3}' /etc/passwd audit UID 0 accounts (only root)
+sudo pwck -r ; sudo grpck -r                passwd/group integrity (read-only)
+ADDITIONAL ACCOUNT CHECKS
+awk -F: '$3<1000 && $7 !~ /(nologin|false|sync|shutdown|halt)$/ {print $1,$3,$7}' /etc/passwd    system accounts with login shells
+cat /etc/shells                             unexpected shells
+ls -la /home ; awk -F: '$3>=1000 {print $1,$6}' /etc/passwd    home dirs vs accounts
+sudo awk -F: '$2 ~ /^\$/ {print $1, substr($2,1,3)}' /etc/shadow    hash types ($y$ good; $1$/$5$ weak/old)
+sudo awk -F: '($2 == "") {print $1}' /etc/shadow          EMPTY password fields
+awk -F: '{print $3}' /etc/passwd | sort -n | uniq -d      duplicate UIDs
+awk -F: '{print $3}' /etc/group | sort -n | uniq -d       duplicate GIDs
+sudo passwd -S root                         L = locked (normal)
+sudo passwd -l root                         lock root password if README allows
+sudo -l -U <username>                       what sudo allows this user
+getent group adm lpadmin sambashare docker disk shadow root    privileged groups to audit
+   (docker = effectively root; adm reads logs; disk = raw disk access)
+sudo find /home /root -name authorized_keys -exec ls -l {} \; -exec cat {} \;    unauthorized SSH keys
+sudo find /home /root -maxdepth 2 \( -name .rhosts -o -name .netrc -o -name .forward -o -name .shosts \) 2>/dev/null
+sudo getent passwd | awk -F: '$7=="/bin/bash" || $7=="/bin/sh"'    all accounts with a shell
+
+5. USER / GROUP CHANGES (VERIFY README FIRST)
+---------------------------------------------
+sudo gpasswd -d <username> <group>          remove user from supplementary group
+sudo deluser <username> <group>             alternative remove from group
+sudo usermod -aG <group> <username>         ADD supplementary group (keeps others)
+sudo usermod -g <group> <username>          change PRIMARY group
+sudo usermod -G <g1,g2> <username>          REPLACE supplementary groups (can remove sudo!)
+sudo groupadd <group>                       create group
+sudo userdel -r <username>                  DELETE account and home (destructive)
+sudo usermod -L <username>                  lock password (does not block SSH keys)
+sudo usermod -s /usr/sbin/nologin <username>    disable interactive shell
+su - <username>                             switch user with login environment
+sudo passwd <username>                      set strong password (unless README says otherwise)
+sudo passwd -e <username>                   expire password (change at next login)
+sudo chage -d 0 <username>                  also forces change at next login
+sudo passwd -l <username>                   LOCK password (not merely expire)
+sudo useradd -D ; sudo useradd -D -f 45     default inactivity for NEW users
+
+6. PASSWORD AGING / LOGIN.DEFS  [CIS 5.3.1]
+-------------------------------------------
+sudoedit /etc/login.defs                    (NOT /etc/login.edfs)
+PASS_MAX_DAYS 365                           max days for NEW users
+PASS_MIN_DAYS 1                             min days for NEW users
+PASS_WARN_AGE 7                             warning days for NEW users
+ENCRYPT_METHOD YESCRYPT                     hashing method
+UMASK 027                                   CIS default umask
+sudo chage --maxdays 365 --mindays 1 --warndays 7 <username>    apply to EXISTING user
+sudo chage --inactive 45 <username>         lock 45 days after expiry (check policy)
+sudo chage -l <username>                    verify
+MAKE SURE YOU HAVE ANOTHER ROOT TERMINAL OPEN BEFORE YOU DO THIS AND THEN CHANGE ALL ROOT PASSWORD USERS
+

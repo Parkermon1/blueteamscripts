@@ -1,0 +1,10 @@
+#Target: /usr/share/pam-configs/faillock
+#THIS IS DIFFERENT FROM FAILLOCK.CONF DO NOT MISTAKE THEM PLEASE
+#AFTER YOU FINISH WRITING THIS, DO "pam-auth-update"
+Name: Enforce failed login attempt counter
+Default: no
+Priority: 0
+Auth-Type: Primary
+Auth:
+    [default=die] pam_faillock.so authfail
+    sufficient  pam_faillock.so authsucc

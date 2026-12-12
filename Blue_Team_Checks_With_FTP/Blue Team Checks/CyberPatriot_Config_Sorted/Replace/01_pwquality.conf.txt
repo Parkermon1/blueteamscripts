@@ -1,0 +1,9 @@
+# /etc/security/pwquality.conf
+# install PAM ahead of time (check page 2)
+minlen = 14
+difok = 2
+maxrepeat = 3
+maxsequence = 3
+dictcheck = 1
+enforcing = 1
+enforce_for_root
