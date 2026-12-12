@@ -1,4 +1,0 @@
-# /etc/systemd/journald.conf.d/90-cyberpatriot.conf
-[Journal]
-Storage=persistent
-Compress=yes

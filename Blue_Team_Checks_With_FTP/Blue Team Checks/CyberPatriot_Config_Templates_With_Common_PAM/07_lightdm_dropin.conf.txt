@@ -1,4 +1,0 @@
-# /etc/lightdm/lightdm.conf.d/50-hardening.conf
-# Check other LightDM files for autologin-user settings.
-[Seat:*]
-allow-guest=false
