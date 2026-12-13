@@ -1,5 +1,4 @@
 # /usr/share/pam-configs/faillock
-
 Name: Enforce failed login attempt counter
 Default: no
 Priority: 0
