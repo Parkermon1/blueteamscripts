@@ -1,4 +1,4 @@
-#Target: /usr/share/pam-configs/faillock_notify
+# /usr/share/pam-configs/faillock_notify
 
 Name: Notify on account lockout
 Default: no
