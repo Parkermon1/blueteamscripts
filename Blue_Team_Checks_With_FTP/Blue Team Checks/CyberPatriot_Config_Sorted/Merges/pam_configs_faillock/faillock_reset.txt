@@ -1,4 +1,4 @@
-#Target: /usr/share/pam-configs/faillock_reset
+# /usr/share/pam-configs/faillock_reset
 
 Name: Reset lockout on success
 Default: no
