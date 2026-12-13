@@ -34,7 +34,7 @@ replace_files() {
 
 setupPAM() {
     local file result filename
-    for file in "$FOLDER"/Merges/pam_configs_faillock/*.txt; do
+    for file in "$FOLDER"/Merges/pam_configs_faillock/*; do
         [[ -f "$file" ]] || continue
         result=$(getDestination "$file") || { printf 'Invalid destination header: %s\n' "$file" >&2; continue; }
         filename="$(basename -- "$result")"
