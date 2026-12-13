@@ -1,4 +1,4 @@
-# /etc/sysctl
+# /etc/sysctl.conf
 # HEY AFTER MAKING THESE CHANGES MAKE SURE YOU RUN "SUDO SYSCTL --SYSTEM" OR ELSE NO SCORE
 net.ipv4.conf.default.rp_filter=1
 net.ipv4.conf.all.rp_filter=1
