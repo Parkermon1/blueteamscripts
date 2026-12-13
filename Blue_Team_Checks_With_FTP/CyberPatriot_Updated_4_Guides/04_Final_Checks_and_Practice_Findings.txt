@@ -96,3 +96,22 @@ C. GENERAL FOLLOW-UP AUDITS INSPIRED BY THESE CASES (NOT VERIFIED IMAGE KEYS)
 - Forensics first: copy relevant evidence and record file paths, hashes,
   timestamps, and scripts before removing confirmed malicious content.
 
+RESTART THESE THINGS TO GET POINTS
+sudo sysctl --system
+sudo sshd -t && sudo systemctl reload ssh
+sudo ufw reload
+sudo ufw status verbose
+sudo ufw enable
+sudo systemctl restart vsftpd
+sudo chage -M 365 -m 1 -W 7 username
+sudo systemctl daemon-reload
+sudo augenrules --load
+sudo systemctl restart rsyslog
+sudo update-grub
+systemctl --failed
+sudo sshd -T
+sudo sysctl -a
+sudo chage -l username
+sudo -k
+sudo -v
+cat /var/run/reboot-required
